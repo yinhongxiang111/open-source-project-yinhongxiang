@@ -63,3 +63,14 @@ def test_csv_roundtrip(tmp_path, book):
     other = ScoreBook()
     other.load_csv(target)
     assert other.scores == book.scores
+
+
+def test_load_csv_with_utf8_bom(tmp_path):
+    """Excel 导出的 UTF-8 CSV 带 BOM，导入时应自动去除 BOM。"""
+    target = tmp_path / "scores_bom.csv"
+    content = "name,score" + chr(10) + "张三,90" + chr(10) + "李四,55" + chr(10)
+    target.write_bytes((chr(0xFEFF) + content).encode("utf-8"))
+    book = ScoreBook()
+    book.load_csv(target)
+    assert len(book) == 2
+    assert book.average() == 72.5
