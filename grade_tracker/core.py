@@ -52,7 +52,8 @@ class ScoreBook:
 
     def load_csv(self, path: str | Path) -> None:
         """从 CSV 文件批量导入成绩，文件需包含 name,score 两列。"""
-        with open(path, newline="", encoding="utf-8") as f:
+        # 使用 utf-8-sig 兼容 Excel 导出的带 BOM 的 CSV 文件
+        with open(path, newline="", encoding="utf-8-sig") as f:
             for row in csv.DictReader(f):
                 self.add(row["name"], float(row["score"]))
 
