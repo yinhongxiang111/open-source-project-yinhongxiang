@@ -1,0 +1,25 @@
+# Python 字节码与缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 编辑器与 IDE 配置
+.idea/
+.vscode/
+*.swp
+
+# 构建产物
+build/
+dist/
+*.egg-info/
+
+# 日志与本地配置
+*.log
+.env
+.env.*
